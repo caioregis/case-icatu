@@ -1,0 +1,33 @@
+@use 'tokens' as *;
+
+.not-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-black;
+}
+
+.content {
+  max-width: 420px;
+  padding: $space-xl;
+  text-align: center;
+  color: $color-text-primary;
+
+  h1 {
+    font-size: calc($font-size-md * 6);
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    margin-bottom: $space-sm;
+  }
+
+  h2 {
+    font-size: $font-size-lg;
+    margin-bottom: $space-sm;
+  }
+
+  p {
+    color: $color-text-secondary;
+    margin-bottom: $space-lg;
+    line-height: $line-height-base;
+  }
+}
