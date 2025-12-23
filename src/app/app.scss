@@ -1,0 +1,5 @@
+@use 'tokens' as *;
+
+.container {
+  padding: $space-xl calc($space-xxl * 2);
+}
