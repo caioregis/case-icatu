@@ -1,0 +1,16 @@
+@use 'tokens' as *;
+
+.loader {
+  width: $space-xxl;
+  height: $space-xxl;
+  border: $space-xxs solid rgba(255, 255, 255, 0.15);
+  border-top-color: $color-primary;
+  border-radius: $radius-rounded;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
