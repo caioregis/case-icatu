@@ -1,0 +1,89 @@
+@use 'tokens' as *;
+
+.movie-details-page {
+  .movie-details {
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    color: $color-text-primary;
+
+    .overlay {
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.85) 50%,
+        rgba(0, 0, 0, 0.2) 100%
+      );
+      min-height: 100vh;
+    }
+    
+    .content {
+      display: flex;
+      gap: $space-xl;
+      padding: $space-xxl;
+    
+      .poster {
+        width: 280px;
+        border-radius: $radius-md;
+        box-shadow: $shadow-lg;
+      }
+      
+      .info {
+        h1 {
+          font-size: $font-size-xl;
+          font-weight: $font-weight-bold;
+        }
+      
+        .tagline {
+          color: $color-text-secondary;
+          margin: $space-xs 0;
+        }
+        
+        .meta {
+          display: flex;
+          gap: $space-md;
+          font-size: $font-size-sm;
+          margin: $space-sm 0;
+        }
+        
+        .genres {
+          display: flex;
+          gap: $space-xs;
+          flex-wrap: wrap;
+        
+      
+        }
+        
+        .overview {
+          margin: $space-md 0;
+          line-height: $line-height-base;
+        }
+        
+        .extra {
+          display: flex;
+          flex-direction: column;
+          gap: $space-sm;
+          font-size: $font-size-sm;
+        }
+
+        .homepage {
+          display: block;
+          margin-top: $space-lg;
+        }
+      }
+    }  
+  }
+
+  .back-button {
+    display: block;
+    margin-bottom: $space-md;
+  }
+
+  .loader {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: $z-overlay;  
+  }
+}

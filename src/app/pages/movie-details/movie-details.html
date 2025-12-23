@@ -1,0 +1,77 @@
+<section class="movie-details-page">
+  @if (isLoading$()) {
+    <app-loader class="loader"></app-loader>
+  } @else {
+    @if (movieDetails$(); as movie) {
+      <app-button
+        class="back-button"
+        (click)="goToBack()">
+        Back
+      </app-button>
+      
+      <section
+        class="movie-details"
+        [style.backgroundImage]="'url(' + movie.backdrop_path + ')'"
+      >
+        <div class="overlay">
+          <div class="content">
+            <img
+              class="poster"
+              [src]="movie.poster_path"
+              [alt]="movie.title"
+            />
+      
+            <div class="info">
+              <h1>{{ movie.title }}</h1>
+              <p class="tagline">{{ movie.tagline }}</p>
+      
+              <div class="meta">
+                <span>{{ movie.release_date | date:'yyyy' }}</span>
+                <span>⭐ {{ movie.vote_average | number:'1.1-1' }}</span>
+              </div>
+      
+              <div class="genres">
+              @for (genre of movie.genres; track genre.id) {
+                <app-tag>
+                  {{ genre.name }}
+                </app-tag>
+              }
+              </div>
+      
+              <p class="overview">
+                {{ movie.overview }}
+              </p>
+      
+              <div class="extra">
+                <div>
+                  <strong>Status:</strong>
+                  {{ movie.status }}
+                </div>
+                <div>
+                  <strong>Budget:</strong>
+                  {{ movie.budget | currency:'USD' }}
+                </div>
+                <div>
+                  <strong>Revenue:</strong>
+                  {{ movie.revenue | currency:'USD' }}
+                </div>
+              </div>
+      
+              @if(movie.homepage) {
+                <app-button
+                  class="homepage"
+                  variant="secondary"
+                  type="link"
+                  (click)="goToHomepage(movie.homepage)">
+                  Oficial site
+                </app-button>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+    } @else { 
+      <app-not-found></app-not-found>
+    }
+  }
+</section>
