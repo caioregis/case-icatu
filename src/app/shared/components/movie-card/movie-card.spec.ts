@@ -14,6 +14,10 @@ describe('MovieCard', () => {
 
     fixture = TestBed.createComponent(MovieCard);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('data', {
+      backdrop_path: '',
+      poster_path: ''
+    });
     fixture.detectChanges();
   });
 

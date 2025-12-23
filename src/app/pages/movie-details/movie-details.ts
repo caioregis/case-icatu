@@ -1,5 +1,5 @@
 import { CommonModule, Location } from '@angular/common';
-import { Component, DOCUMENT, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Button } from "@components/button/button";
 import { Loader } from "@components/loader/loader";
@@ -17,7 +17,6 @@ export class MovieDetails {
   private moviesFacade = inject(MoviesFacade);
   private location = inject(Location);
   private route = inject(ActivatedRoute);
-  private document = inject(DOCUMENT);
 
   movieDetails$ = this.moviesFacade.movieDetails$;
   isLoading$ = this.moviesFacade.isLoading$;

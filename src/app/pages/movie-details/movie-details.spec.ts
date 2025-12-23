@@ -1,5 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { signal } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { MoviesFacade } from '@core/states/movies.facade';
 import { MovieDetails } from './movie-details';
 
 describe('MovieDetails', () => {
@@ -8,7 +11,17 @@ describe('MovieDetails', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MovieDetails]
+      imports: [MovieDetails],
+      providers: [
+        provideRouter([]),
+        { 
+          provide: MoviesFacade, 
+          useFactory: () => ({
+            movieDetails$: signal(null),
+            isLoading$: signal(false),
+          })
+        }
+      ]
     })
     .compileComponents();
 

@@ -6,7 +6,6 @@ import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-movie-card',
-  imports: [],
   templateUrl: './movie-card.html',
   styleUrl: './movie-card.scss',
 })
