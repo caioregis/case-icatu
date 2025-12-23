@@ -1,0 +1,31 @@
+@if (total() > range) {
+  <nav 
+    class="pagination" 
+    aria-label="Pagination">
+      <app-button
+        variant="primary"
+        [disabled]="currentPage() === firstPage"
+        (click)="goTo(firstPage)"
+      >
+        First
+      </app-button>
+
+      @for (page of pages(); track $index) {
+        <app-button
+          variant="secondary"
+          [disabled]="page === currentPage()"
+          (click)="goTo(page)"
+        >
+          {{ page }}
+        </app-button>
+      }
+  
+      <app-button
+        variant="primary"
+        [disabled]="currentPage() === total()"
+        (click)="goTo(total())"
+      >
+        Last
+      </app-button>
+  </nav>
+}

@@ -1,0 +1,8 @@
+@use 'tokens' as *;
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-md;
+}
