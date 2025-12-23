@@ -1,0 +1,8 @@
+@use 'tokens' as *;
+
+span.tag {
+  background: $color-bg-tertiary;
+  padding: $space-xxs $space-sm;
+  border-radius: $radius-rounded;
+  font-size: $font-size-xs;
+}
