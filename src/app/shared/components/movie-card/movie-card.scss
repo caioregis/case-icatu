@@ -1,0 +1,78 @@
+@use 'tokens' as *;
+
+.movie-card {
+  width: 100%;
+  height: 100%;
+  max-width: 270px;
+  background-color: $color-bg-primary;
+  border-radius: $radius-md;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: scale(1.08);
+    box-shadow: $shadow-md;
+  }
+
+  .movie-image {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+  }
+
+  .movie-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    transition: filter 0.3s ease;
+  }
+
+  .movie-card:hover .movie-image img {
+    filter: brightness(0.85);
+  }
+
+  .favorite {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: $color-primary;
+    color: $color-white;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    padding: $space-xxs $space-xs;
+    border-radius: $space-xxs;
+
+    &:hover {
+      background-color: $color-primary-hover;
+      box-shadow: $shadow-sm;
+    }
+  }
+
+  .movie-info {
+    padding: $space-sm;
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    
+    .movie-title {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-white;
+      line-height: $line-height-tight;
+    }
+    
+    .movie-description {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      line-height: $line-height-base;
+    
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+}

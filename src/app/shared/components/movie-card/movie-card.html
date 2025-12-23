@@ -1,0 +1,16 @@
+@if(data(); as movie) {
+  <article class="movie-card">
+    <div class="movie-image">
+      <img [src]="movie.poster_path" [alt]="movie.title + 'poster'" />
+      <span 
+        class="favorite"
+        (click)="$event.stopPropagation(); favoriteMovie({ id: movie.id, poster_path: movie.poster_path })"
+      >🔥</span>
+    </div>
+  
+    <div class="movie-info">
+      <h3 class="movie-title">{{ movie.title }}</h3>
+      <p class="movie-description" [title]="movie.overview">{{ movie.overview }}</p>
+    </div>
+  </article>
+}
