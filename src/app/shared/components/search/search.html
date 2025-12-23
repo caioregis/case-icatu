@@ -1,0 +1,20 @@
+<div class="search">
+  <span class="icon">🔍</span>
+
+  <input
+    type="text"
+    placeholder="Search"
+    [(ngModel)]="search$"
+    aria-label="Search"
+  />
+
+  @if(search$().length) {
+    <button
+      class="clear"
+      (click)="clear()"
+      aria-label="Clear"
+    >
+      x
+    </button>
+  }
+</div>
