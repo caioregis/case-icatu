@@ -1,0 +1,27 @@
+<section class="popular-movies-page">
+  <h1 class="title">Popular Movies</h1>
+  <app-search class="search" 
+    (searchChange)="searchChange($event)"
+  ></app-search>
+  @if (isLoading$()) {
+    <app-loader class="loader"></app-loader>
+  } @else if(!movies$().length) {
+    <app-not-found></app-not-found>
+  } @else {
+    <section class="movie-grid">
+      @for (movie of movies$(); track movie.id) {
+        <app-movie-card 
+          class="movie-card"
+          [data]="movie"
+          (click)="goToMovieDetails(movie.id)">
+        </app-movie-card>
+      }
+    </section>
+    <app-pagination
+      class="pagination"
+      [total]="total$()"
+      [currentPage]="page$()"
+      (pageChanged)="pageChanged($event)"
+    ></app-pagination>
+  }
+</section>
