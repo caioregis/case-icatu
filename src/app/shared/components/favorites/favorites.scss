@@ -1,0 +1,12 @@
+@use 'tokens' as *;
+
+.favorites {
+  display: flex;
+  margin-bottom: $space-lg;
+  gap: $space-md;
+
+  img {
+    display: inline-flex;
+    width: 50px;
+  }
+}
