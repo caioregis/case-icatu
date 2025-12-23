@@ -1,0 +1,60 @@
+@use 'tokens' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  min-height: 40px;
+  padding: 0 $space-md;
+
+  font-family: $font-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+
+  border-radius: $radius-md;
+  border: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.--primary {
+    background-color: $color-primary;
+    color: $color-white;
+  
+    &:hover:not(:disabled) {
+      background-color: $color-primary-hover;
+    }
+  }
+  
+  &.--secondary {
+    background-color: $color-bg-secondary;
+    color: $color-text-primary;
+  
+    &:hover:not(:disabled) {
+      background-color: $color-bg-tertiary;
+    }
+  }
+
+  &[type="link"] {
+    padding: 0;
+    min-height: min-content;
+    background-color: transparent;
+    color: $color-primary;
+
+    &:hover:not(:disabled) {
+      color: $color-primary;
+      background-color: transparent;
+      text-decoration: underline;
+    }
+  }
+
+}
